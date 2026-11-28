@@ -68,9 +68,7 @@ jobs:
             *"not found"*|*"NAME_UNKNOWN"*|*"MANIFEST_UNKNOWN"*) ;;
             *) echo "cannot verify image tag absence: $out" >&2; exit 1 ;;
           esac
-          base="$(awk '$1 == "'"$arch"':" {print $2}' svjpanel_resident/build.yaml)"
-          test -n "$base"
-          docker buildx build --platform linux/arm64 --build-arg "BUILD_FROM=$base" \
+          docker buildx build --platform linux/arm64 \
             --tag "$IMAGE_PREFIX-$arch:$VERSION" --push --metadata-file meta.json svjpanel_resident
           digest="$(jq -r '."containerimage.digest"' meta.json)"
           registry="$(docker buildx imagetools inspect "$IMAGE_PREFIX-$arch:$VERSION" --format '{{json .Manifest.Digest}}' | tr -d '"')"
@@ -106,9 +104,7 @@ jobs:
             *"not found"*|*"NAME_UNKNOWN"*|*"MANIFEST_UNKNOWN"*) ;;
             *) echo "cannot verify image tag absence: $out" >&2; exit 1 ;;
           esac
-          base="$(awk '$1 == "'"$arch"':" {print $2}' svjpanel_resident/build.yaml)"
-          test -n "$base"
-          docker buildx build --platform linux/amd64 --build-arg "BUILD_FROM=$base" \
+          docker buildx build --platform linux/amd64 \
             --tag "$IMAGE_PREFIX-$arch:$VERSION" --push --metadata-file meta.json svjpanel_resident
           digest="$(jq -r '."containerimage.digest"' meta.json)"
           registry="$(docker buildx imagetools inspect "$IMAGE_PREFIX-$arch:$VERSION" --format '{{json .Manifest.Digest}}' | tr -d '"')"
