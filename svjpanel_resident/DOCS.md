@@ -25,7 +25,7 @@ Only the services in the add-on allowlist can be used; `toggle`, camera, audio, 
 
 - The add-on runs as root inside its container (no `USER`: `/data` is root-owned under Supervisor), with AppArmor enabled, no extra privileges, no open ports and no extra packages.
 - It uses `homeassistant_api: true`, i.e. the Supervisor token with access to the **full Home Assistant API**. The only guard is the add-on's own policy (`policy.py`): it builds every call from your allowlisted `(entity, service)` pairs and rejects anything else. Code execution inside the add-on would therefore mean full access to your Home Assistant. Review the source in this repository before installing.
-- Updates are built locally by the Supervisor from a base image pinned by digest; versions are immutable tags.
+- Updates are prebuilt images pulled from GHCR by version tag, built by the release workflow from a base image pinned by digest; a tag is never reused.
 
 ## Disconnect
 
